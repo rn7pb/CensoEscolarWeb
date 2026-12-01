@@ -1,10 +1,42 @@
 import { useState, useEffect } from "react";
-import { Table, Button, OverlayTrigger, Tooltip, Modal } from "react-bootstrap";
+import {
+  Table,
+  Button,
+  OverlayTrigger,
+  Tooltip,
+  Modal,
+  Form,
+} from "react-bootstrap";
 import { FaTrash, FaPlus } from "react-icons/fa";
 
 const InstituicaoEnsino = () => {
   const [instituicoesEnsino, setInstituicoesEnsino] = useState([]);
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false); //exibição do modal
+
+  //receber dados form
+  const [formData, setFormData] = useState({
+    no_entidade: "",
+    co_entidade: "",
+    no_municipio: "",
+    qt_mat_bas: "",
+  });
+
+  //
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((anteriores) => ({
+      ...anteriores,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    console.log("Dados do formulário:", formData);
+  };
+
   const handleClickAdicionarIE = () => {
     setShowModal(true);
   };
@@ -162,6 +194,8 @@ const InstituicaoEnsino = () => {
           campo total sem somar novamente as etapas de ensino.
         </p>
       </section>
+
+      {/* modal */}
       <Modal
         show={showModal}
         onHide={handleCloseModal}
@@ -174,7 +208,70 @@ const InstituicaoEnsino = () => {
           </Modal.Title>
         </Modal.Header>
 
-        <Modal.Body style={{ minHeight: "120px" }} />
+        <Form onSubmit={handleSubmit}>
+          <Modal.Body>
+            <Form.Group className="mb-3" controlId="formNomeEntidade">
+              <Form.Label>Nome da instituição</Form.Label>
+              <Form.Control
+                type="text"
+                name="no_entidade"
+                value={formData.no_entidade}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formCodigoInep">
+              <Form.Label>Código Inep</Form.Label>
+              <Form.Control
+                type="text"
+                inputMode="numeric"
+                name="co_entidade"
+                value={formData.co_entidade}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formMunicipio">
+              <Form.Label>Município</Form.Label>
+              <Form.Control
+                type="text"
+                name="no_municipio"
+                value={formData.no_municipio}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="formMatriculas">
+              <Form.Label>Matrículas totais</Form.Label>
+              <Form.Control
+                type="number"
+                min={0}
+                step={1}
+                name="qt_mat_bas"
+                value={formData.qt_mat_bas}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
+          </Modal.Body>
+
+          <Modal.Footer>
+            <Button
+              variant="secondary"
+              type="button"
+              onClick={handleCloseModal}
+            >
+              Cancelar
+            </Button>
+
+            <Button variant="primary" type="submit">
+              Conferir dados
+            </Button>
+          </Modal.Footer>
+        </Form>
       </Modal>
     </>
   );
