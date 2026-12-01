@@ -31,10 +31,53 @@ const InstituicaoEnsino = () => {
     }));
   };
 
+  const handleConferirDados = () => {
+    console.log("Dados do formulário:", formData);
+  };
+  // Cadastra uma instituição na API
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    console.log("Dados do formulário:", formData);
+    const novaInstituicao = {
+      id: Number(formData.co_entidade),
+      no_entidade: formData.no_entidade.trim(),
+      co_entidade: Number(formData.co_entidade),
+      no_municipio: formData.no_municipio.trim(),
+      qt_mat_bas: Number(formData.qt_mat_bas),
+    };
+
+    fetch("http://localhost:5000/instituicoesensino", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(novaInstituicao),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Status ${response.status}`);
+        }
+
+        return response.json();
+      })
+      .then((dados) => {
+        setInstituicoesEnsino((anteriores) => [...anteriores, dados]);
+
+        setFormData({
+          no_entidade: "",
+          co_entidade: "",
+          no_municipio: "",
+          qt_mat_bas: "",
+        });
+
+        setShowModal(false);
+
+        alert("Instituição cadastrada com sucesso!");
+      })
+      .catch((error) => {
+        console.log("Erro ao cadastrar a instituição.", error);
+        alert("Não foi possível cadastrar a instituição.");
+      });
   };
 
   const handleClickAdicionarIE = () => {
@@ -267,8 +310,16 @@ const InstituicaoEnsino = () => {
               Cancelar
             </Button>
 
-            <Button variant="primary" type="submit">
+            <Button
+              variant="primary"
+              type="button"
+              onClick={handleConferirDados}
+            >
               Conferir dados
+            </Button>
+
+            <Button variant="success" type="submit">
+              Cadastrar
             </Button>
           </Modal.Footer>
         </Form>
