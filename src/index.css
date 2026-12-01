@@ -68,8 +68,8 @@ h1 {
 }
 
 .btn-primary {
-  background-color: #146b5b;
-  border-color: #146b5b;
+  background-color: #134653;
+  border-color: #134653;
 }
 
 .info-card {
@@ -83,7 +83,7 @@ h1 {
 .card-highlight {
   font-size: 2rem;
   font-weight: bold;
-  color: #187662;
+  color: #134653;
 }
 
 .info-card .card-title {
@@ -119,7 +119,7 @@ h1 {
 }
 
 .ranking-label {
-  color: #146b5b;
+  color: #134653;
   font-size: 0.7rem;
   font-weight: bold;
 }
@@ -146,7 +146,7 @@ h1 {
 
 .rank-position,
 .enrollment-number {
-  color: #146b5b;
+  color: #134653;
   font-weight: bold;
 }
 
@@ -164,3 +164,9 @@ h1 {
 .site-footer a {
   color: #dae8eb;
 }
+
+.btn:hover {
+  background-color: #0f2e38;
+  border-color: #0f2e38;
+}
+

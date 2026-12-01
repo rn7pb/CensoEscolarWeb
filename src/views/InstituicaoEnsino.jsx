@@ -1,9 +1,17 @@
 import { useState, useEffect } from "react";
-import { Table, Button, OverlayTrigger, Tooltip } from "react-bootstrap";
-import { FaTrash } from "react-icons/fa";
+import { Table, Button, OverlayTrigger, Tooltip, Modal } from "react-bootstrap";
+import { FaTrash, FaPlus } from "react-icons/fa";
 
 const InstituicaoEnsino = () => {
   const [instituicoesEnsino, setInstituicoesEnsino] = useState([]);
+  const [showModal, setShowModal] = useState(false);
+  const handleClickAdicionarIE = () => {
+    setShowModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+  };
   useEffect(() => {
     fetch("http://localhost:5000/instituicoesensino")
       .then((response) => {
@@ -88,6 +96,13 @@ const InstituicaoEnsino = () => {
           </div>
           <span className="ranking-label">PARAÍBA · PB</span>
         </div>
+        <Button
+          className="btn"
+          variant="primary"
+          onClick={handleClickAdicionarIE}
+        >
+          <FaPlus /> Adicionar
+        </Button>
 
         <Table striped bordered hover responsive className="ranking-table">
           <caption>
@@ -144,6 +159,20 @@ const InstituicaoEnsino = () => {
           campo total sem somar novamente as etapas de ensino.
         </p>
       </section>
+      <Modal
+        show={showModal}
+        onHide={handleCloseModal}
+        centered
+        aria-labelledby="modal-adicionar-titulo"
+      >
+        <Modal.Header closeButton>
+          <Modal.Title id="modal-adicionar-titulo">
+            Adicionar Instituição de Ensino
+          </Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body style={{ minHeight: "120px" }} />
+      </Modal>
     </>
   );
 };
