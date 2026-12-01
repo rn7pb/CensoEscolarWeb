@@ -96,13 +96,16 @@ const InstituicaoEnsino = () => {
           </div>
           <span className="ranking-label">PARAÍBA · PB</span>
         </div>
-        <Button
-          className="btn"
-          variant="primary"
-          onClick={handleClickAdicionarIE}
-        >
-          <FaPlus /> Adicionar
-        </Button>
+
+        <div className="d-flex justify-content-end mb-3">
+          <Button
+            className="btn"
+            variant="primary"
+            onClick={handleClickAdicionarIE}
+          >
+            <FaPlus /> Adicionar
+          </Button>
+        </div>
 
         <Table striped bordered hover responsive className="ranking-table">
           <caption>
